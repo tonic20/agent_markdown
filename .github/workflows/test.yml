@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ruby: "3.3"
+            actionpack: "~> 8.0.0"
+          - ruby: "3.3"
+            actionpack: "~> 8.1.0"
+          - ruby: "3.4"
+            actionpack: "~> 8.1.0"
+          - ruby: "4.0"
+            actionpack: "~> 8.1.0"
+    env:
+      ACTIONPACK_VERSION: ${{ matrix.actionpack }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - run: bundle install
+      - run: bundle exec rake test
+      - name: Build and verify standalone install
+        run: |
+          gem build agent_markdown.gemspec
+          install_root="$(mktemp -d)"
+          gem install --local --no-document --install-dir "$install_root" ./agent_markdown-0.1.0.gem
+          GEM_HOME="$install_root" GEM_PATH="$install_root" \
+            ruby -ragent_markdown -e 'abort unless AgentMarkdown::Accept.prefer_markdown?("text/markdown")'
