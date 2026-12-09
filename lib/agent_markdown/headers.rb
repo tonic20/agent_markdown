@@ -24,7 +24,7 @@ module AgentMarkdown
     end
 
     def append_token(response, name, token, wildcard: false)
-      value = response.get_header(name).to_s
+      value = list_value(response, name)
       written = value.split(",").map!(&:strip)
       return if written.any? { |part| part.casecmp?(token) || (wildcard && part == "*") }
 
@@ -32,7 +32,7 @@ module AgentMarkdown
     end
 
     def append_link(response, url, relation, type: nil)
-      value = response.get_header("Link").to_s
+      value = list_value(response, "Link")
       links = HeaderList.split(value, 44, targets: true) || []
       return if links.any? { |link| matches?(link, url, relation, type) }
 
@@ -58,8 +58,13 @@ module AgentMarkdown
     end
 
     def append(response, name, added)
-      previous = response.get_header(name).to_s
+      previous = list_value(response, name)
       response.set_header(name, previous.strip.empty? ? added : "#{previous}, #{added}")
+    end
+
+    def list_value(response, name)
+      value = response.get_header(name)
+      value.is_a?(Array) ? value.join(", ") : value.to_s
     end
 
     def public_url(value)

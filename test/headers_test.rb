@@ -55,6 +55,15 @@ class HeadersTest < Minitest::Test
       '<https://example.test/>; rel="canonical"', @response.headers["Link"]
   end
 
+  def test_multiple_field_lines_are_combined_as_an_http_list
+    @response.headers["Vary"] = ["Origin", "Accept-Encoding"]
+    @response.headers["Link"] = ["</one.css>; rel=preload", '</two.css>; rel=preload; title="a, b"']
+    @fixture.advertise(canonical_url: CANONICAL, alternate_url: ALTERNATE)
+    assert_equal "Origin, Accept-Encoding, Accept", @response.headers["Vary"]
+    assert_equal '</one.css>; rel=preload, </two.css>; rel=preload; title="a, b", ' \
+      '<https://example.test/index.md>; rel="alternate"; type="text/markdown"', @response.headers["Link"]
+  end
+
   def test_existing_canonical_is_not_conflicted
     @response.headers["Link"] = '</preferred>; title="source; name"; rel="canonical"'
     @fixture.advertise(canonical_url: CANONICAL, alternate_url: ALTERNATE, markdown: true)
