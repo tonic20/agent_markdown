@@ -37,6 +37,6 @@ jobs:
         run: |
           gem build agent_markdown.gemspec
           install_root="$(mktemp -d)"
-          gem install --local --no-document --install-dir "$install_root" ./agent_markdown-0.1.0.gem
+          gem install --local --no-document --install-dir "$install_root" ./agent_markdown-*.gem
           GEM_HOME="$install_root" GEM_PATH="$install_root" \
             ruby -ragent_markdown -e 'abort unless AgentMarkdown::Accept.prefer_markdown?("text/markdown")'

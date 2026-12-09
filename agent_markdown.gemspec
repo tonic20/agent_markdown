@@ -8,12 +8,13 @@ Gem::Specification.new do |spec|
   spec.authors = ["Anton Kopylov"]
   spec.summary = "Opt-in Markdown representations for public Rails pages"
   spec.description = "Negotiate and advertise an explicitly supplied Markdown representation of a public page, without adding routes, middleware, or global Rails configuration."
-  spec.homepage = "https://github.com/tonic20/agent_markdown"
+  spec.homepage = "https://www.kopylov.net"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
   spec.metadata = {
-    "source_code_uri" => spec.homepage,
-    "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
+    "homepage_uri" => spec.homepage,
+    "source_code_uri" => "https://github.com/tonic20/agent_markdown",
+    "changelog_uri" => "https://github.com/tonic20/agent_markdown/blob/main/CHANGELOG.md",
     "rubygems_mfa_required" => "true"
   }
   spec.files = [

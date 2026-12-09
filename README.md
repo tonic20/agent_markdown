@@ -125,3 +125,7 @@ gem build agent_markdown.gemspec
 
 Use `ACTIONPACK_VERSION='~> 8.0.0'` when installing to run the Rails 8.0
 fixture. The gem is MIT licensed.
+
+## Author
+
+Built by [Anton Kopylov](https://www.kopylov.net).

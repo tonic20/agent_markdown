@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Link to the author’s site in the README and gem homepage metadata. Runtime behavior is unchanged.
+
 ## 0.1.0
 
 - Explicit Accept negotiation with quoted-parameter and quality handling.
